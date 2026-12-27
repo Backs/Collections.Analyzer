@@ -1,3 +1,7 @@
+## 0.3.3
+- Added [CI0012](https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0012.md): Diagnostic to detect redundant entity queries from data access layers when an entity is fetched solely for a null check instead of using a lightweight existence check (like `Any` or `Exists`).
+- Added support for `.editorconfig` configuration for CI0012 (`data_access_type_substrings`, `data_access_method_prefixes`, `bulk_method_substrings`, and `analyze_test_methods`).
+
 ## 0.3.2
 - Added alternative CodeFix for `CI0008` (ArrayContainsToHashSet) allowing replacement of arrays with `FrozenSet<T>` (`System.Collections.Frozen`) when supported by the target .NET version (.NET 8+).
 - Added support for C# 12+ Collection Expressions (`[item1, item2, ...]`) across analyzers and code fixes:
