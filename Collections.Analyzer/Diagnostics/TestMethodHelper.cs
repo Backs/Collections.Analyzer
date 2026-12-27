@@ -1,4 +1,4 @@
-using System.Collections.Frozen;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
@@ -8,12 +8,11 @@ namespace Collections.Analyzer.Diagnostics;
 
 internal static class TestMethodHelper
 {
-    private static readonly FrozenSet<string> TestAttributeNames =
-        FrozenSet.ToFrozenSet<string>(
-        [
-            "FactAttribute", "TheoryAttribute", "TestAttribute", "TestCaseAttribute", "TestFixtureAttribute",
-            "TestMethodAttribute", "TestClassAttribute"
-        ]);
+    private static readonly HashSet<string> TestAttributeNames =
+    [
+        "FactAttribute", "TheoryAttribute", "TestAttribute", "TestCaseAttribute", "TestFixtureAttribute",
+        "TestMethodAttribute", "TestClassAttribute"
+    ];
 
     private static bool IsTestMethod(IMethodSymbol methodSymbol)
     {

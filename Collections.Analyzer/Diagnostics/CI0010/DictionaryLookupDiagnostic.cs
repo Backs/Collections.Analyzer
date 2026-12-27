@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -23,17 +22,17 @@ public sealed class DictionaryLookupDiagnostic : DiagnosticAnalyzer
         true
     );
 
-    private static readonly FrozenSet<string> TargetMethods = new HashSet<string>()
-    {
+    private static readonly HashSet<string> TargetMethods =
+    [
         nameof(Enumerable.First),
         nameof(Enumerable.FirstOrDefault),
         nameof(Enumerable.Single),
         nameof(Enumerable.SingleOrDefault),
         nameof(Enumerable.Any)
-    }.ToFrozenSet();
+    ];
 
-    private static readonly FrozenSet<string> LinqScopeMethods = new HashSet<string>()
-    {
+    private static readonly HashSet<string> LinqScopeMethods =
+    [
         nameof(Enumerable.Select),
         nameof(Enumerable.Where),
         nameof(Enumerable.Any),
@@ -43,7 +42,7 @@ public sealed class DictionaryLookupDiagnostic : DiagnosticAnalyzer
         nameof(Enumerable.FirstOrDefault),
         nameof(Enumerable.Single),
         nameof(Enumerable.SingleOrDefault)
-    }.ToFrozenSet();
+    ];
 
     public override void Initialize(AnalysisContext context)
     {

@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -27,19 +26,18 @@ public sealed class NPlusOneQueryAnalyzer : DiagnosticAnalyzer
         Resources.CI0011_Description
     );
     
-    private static readonly FrozenSet<string> LinqMethodNames =
-        FrozenSet.ToFrozenSet<string>(
-        [
-            nameof(Enumerable.Select),
-            nameof(Enumerable.Where),
-            nameof(Enumerable.Any),
-            nameof(Enumerable.All),
-            nameof(Enumerable.Count),
-            nameof(Enumerable.First),
-            nameof(Enumerable.FirstOrDefault),
-            nameof(Enumerable.Single),
-            nameof(Enumerable.SingleOrDefault)
-        ]);
+    private static readonly HashSet<string> LinqMethodNames =
+    [
+        nameof(Enumerable.Select),
+        nameof(Enumerable.Where),
+        nameof(Enumerable.Any),
+        nameof(Enumerable.All),
+        nameof(Enumerable.Count),
+        nameof(Enumerable.First),
+        nameof(Enumerable.FirstOrDefault),
+        nameof(Enumerable.Single),
+        nameof(Enumerable.SingleOrDefault)
+    ];
 
     public override void Initialize(AnalysisContext context)
     {
@@ -98,6 +96,16 @@ public sealed class NPlusOneQueryAnalyzer : DiagnosticAnalyzer
 
     private static ISet<ISymbol> GetLambdaParameters(LambdaExpressionSyntax lambda, SemanticModel semanticModel, CancellationToken cancellationToken)
     {
+        if (semanticModel.GetSymbolInfo(lambda, cancellationToken).Symbol is IMethodSymbol lambdaMethodSymbol)
+        {
+            return lambdaMethodSymbol.Parameters.OfType<ISymbol>().ToImmutableHashSet(SymbolEqualityComparer.Default);
+        }
+
+        if (semanticModel.GetDeclaredSymbol(lambda, cancellationToken) is IMethodSymbol declaredLambdaMethod)
+        {
+            return declaredLambdaMethod.Parameters.OfType<ISymbol>().ToImmutableHashSet(SymbolEqualityComparer.Default);
+        }
+
         IEnumerable<ParameterSyntax> parameters = lambda switch
         {
             SimpleLambdaExpressionSyntax simple => [simple.Parameter],

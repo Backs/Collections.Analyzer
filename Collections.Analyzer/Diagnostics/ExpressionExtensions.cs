@@ -1,5 +1,4 @@
-﻿using System.Collections.Frozen;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -10,7 +9,7 @@ namespace Collections.Analyzer.Diagnostics;
 
 public static class ExpressionExtensions
 {
-    private static readonly IReadOnlyCollection<string> Methods = new [] {nameof(Enumerable.ToArray), nameof(Enumerable.ToList)}.ToFrozenSet();
+    private static readonly HashSet<string> Methods = [nameof(Enumerable.ToArray), nameof(Enumerable.ToList)];
 
     public static bool IsRedundantMethod(SyntaxNodeAnalysisContext context,
         ExpressionSyntax invocationExpression)
