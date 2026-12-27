@@ -11,3 +11,4 @@
 | [CI0009](CI0009.md) | List capacity should be set based on the source collection | Warning  | Initialize `List<T>` capacity with the size of a source collection                                  |
 | [CI0010](CI0010.md) | Consider using Dictionary for lookups in collections        | Warning  | Collection is used for lookups inside a loop or LINQ. Using `Dictionary` provides O(1) performance. |
 | [CI0011](CI0011.md) | Potential N+1 Query Problem                                | Warning  | Avoid calling data access methods inside a loop based on the loop variable.                         |
+| [CI0012](CI0012.md) | Redundant entity query for null check                      | Warning  | Avoid fetching full entity from data source solely to check if it exists (null check).              |

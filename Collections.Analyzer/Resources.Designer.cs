@@ -206,5 +206,23 @@ namespace Collections.Analyzer {
                 return ResourceManager.GetString("CI0011_Description", resourceCulture);
             }
         }
+        
+        internal static string CI0012_Title {
+            get {
+                return ResourceManager.GetString("CI0012_Title", resourceCulture);
+            }
+        }
+        
+        internal static string CI0012_MessageFormat {
+            get {
+                return ResourceManager.GetString("CI0012_MessageFormat", resourceCulture);
+            }
+        }
+        
+        internal static string CI0012_Description {
+            get {
+                return ResourceManager.GetString("CI0012_Description", resourceCulture);
+            }
+        }
     }
 }
