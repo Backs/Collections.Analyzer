@@ -59,4 +59,13 @@ public class ArrayContainsFalsePositiveTests : CSharpCodeFixTest<
         return ArrayContainsVerifier.VerifyAnalyzerAsync(code,
             DiagnosticResult.CompilerWarning("CI0008").WithSpan(7, 15, 7, 22).WithArguments("numbers", "int"));
     }
+
+    [Test]
+    public Task StaticMemoryExtensionsContains_ShouldWarn()
+    {
+        var code = ResourceReader.ReadFromFile("ArrayContainsMemoryExtensions.cs");
+
+        return ArrayContainsVerifier.VerifyAnalyzerAsync(code,
+            DiagnosticResult.CompilerWarning("CI0008").WithSpan(7, 15, 7, 22).WithArguments("numbers", "int"));
+    }
 }

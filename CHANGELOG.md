@@ -1,3 +1,6 @@
+## 0.3.4
+- Fixed `CI0008` (ArrayContainsToHashSet) in C# 14 / .NET 10 environments where `array.Contains(...)` resolves to `System.MemoryExtensions.Contains` instead of `System.Linq.Enumerable.Contains` due to first-class span conversions.
+
 ## 0.3.3
 - Added [CI0012](https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0012.md): Diagnostic to detect redundant entity queries from data access layers when an entity is fetched solely for a null check instead of using a lightweight existence check (like `Any` or `Exists`).
 - Added support for `.editorconfig` configuration for CI0012 (`data_access_type_substrings`, `data_access_method_prefixes`, `bulk_method_substrings`, and `analyze_test_methods`).

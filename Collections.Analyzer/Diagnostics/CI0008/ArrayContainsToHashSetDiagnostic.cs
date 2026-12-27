@@ -101,13 +101,16 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
         }
     }
 
-    private static bool IsLinqContains(IMethodSymbol? methodSymbol, Compilation compilation)
+    private static bool IsContainsMethod(IMethodSymbol? methodSymbol, Compilation compilation)
     {
         if (methodSymbol == null || methodSymbol.Name != nameof(Enumerable.Contains))
             return false;
 
         var enumerableType = compilation.GetTypeByMetadataName("System.Linq.Enumerable");
-        return SymbolEqualityComparer.Default.Equals(methodSymbol.ContainingType, enumerableType);
+        var memoryExtensionsType = compilation.GetTypeByMetadataName("System.MemoryExtensions");
+
+        return SymbolEqualityComparer.Default.Equals(methodSymbol.ContainingType, enumerableType) ||
+               (memoryExtensionsType != null && SymbolEqualityComparer.Default.Equals(methodSymbol.ContainingType, memoryExtensionsType));
     }
 
     private static SyntaxNode? FindArrayInitializer(EqualsValueClauseSyntax? equalsValue)
@@ -194,7 +197,7 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
             if (!SymbolEqualityComparer.Default.Equals(symbol, variableSymbol))
                 continue;
 
-            if (IsLinqContainsUsage(identifier, context))
+            if (IsContainsUsage(identifier, context))
             {
                 result.HasContainsCall = true;
             }
@@ -207,7 +210,7 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
         return result;
     }
 
-    private static bool IsLinqContainsUsage(IdentifierNameSyntax identifier, SyntaxNodeAnalysisContext context)
+    private static bool IsContainsUsage(IdentifierNameSyntax identifier, SyntaxNodeAnalysisContext context)
     {
         var parent = identifier.Parent;
 
@@ -217,16 +220,16 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
             memberAccess.Parent is InvocationExpressionSyntax invocation)
         {
             var methodSymbol = context.SemanticModel.GetSymbolInfo(invocation).Symbol as IMethodSymbol;
-            return IsLinqContains(methodSymbol, context.Compilation);
+            return IsContainsMethod(methodSymbol, context.Compilation);
         }
 
-        // Case: Enumerable.Contains(arr, ...)
+        // Case: Enumerable.Contains(arr, ...) or MemoryExtensions.Contains(arr, ...)
         if (parent is ArgumentSyntax argument &&
             argument.Parent is ArgumentListSyntax argumentList &&
             argumentList.Parent is InvocationExpressionSyntax staticInvocation)
         {
             var methodSymbol = context.SemanticModel.GetSymbolInfo(staticInvocation).Symbol as IMethodSymbol;
-            if (IsLinqContains(methodSymbol, context.Compilation) && methodSymbol!.IsStatic)
+            if (IsContainsMethod(methodSymbol, context.Compilation) && methodSymbol!.IsStatic)
             {
                 return argumentList.Arguments.IndexOf(argument) == 0;
             }
