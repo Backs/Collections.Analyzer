@@ -16,7 +16,7 @@ public class AddRangeTests : CSharpCodeFixTest<RedundantEnumerableToArrayDiagnos
         var code = ResourceReader.ReadFromFile("AddRange1.cs");
 
         return AddRangeVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(13, 27, 13, 42));
+            .VerifyAnalyzerAsync(code, AddRangeVerifier.Diagnostic().WithSpan(13, 27, 13, 42));
     }
 
     [Test]
@@ -25,7 +25,7 @@ public class AddRangeTests : CSharpCodeFixTest<RedundantEnumerableToArrayDiagnos
         var code = ResourceReader.ReadFromFile("AddRange2.cs");
 
         return AddRangeVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(12, 27, 12, 47));
+            .VerifyAnalyzerAsync(code, AddRangeVerifier.Diagnostic().WithSpan(12, 27, 12, 47));
     }
 
     [Test]

@@ -19,7 +19,8 @@ public sealed class DictionaryLookupDiagnostic : DiagnosticAnalyzer
         Resources.CI0010_MessageFormat,
         Categories.Performance,
         DiagnosticSeverity.Warning,
-        true
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0010.md"
     );
 
     private static readonly HashSet<string> TargetMethods =

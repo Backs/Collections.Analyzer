@@ -16,7 +16,7 @@ public class ListFromStringTests : CSharpCodeFixTest<ListFromStringDiagnostic,
         var code = ResourceReader.ReadFromFile("StringListConstructor1.cs");
 
         return ListFromStringVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0004").WithSpan(12, 41, 12, 54));
+            .VerifyAnalyzerAsync(code, ListFromStringVerifier.Diagnostic().WithSpan(12, 41, 12, 54));
     }
 
     [Test]
@@ -25,7 +25,7 @@ public class ListFromStringTests : CSharpCodeFixTest<ListFromStringDiagnostic,
         var code = ResourceReader.ReadFromFile("StringListConstructor2.cs");
 
         return ListFromStringVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0004").WithSpan(12, 41, 12, 44));
+            .VerifyAnalyzerAsync(code, ListFromStringVerifier.Diagnostic().WithSpan(12, 41, 12, 44));
     }
 
     [TestCase("StringListConstructorBefore1.cs", "StringListConstructorAfter.cs")]

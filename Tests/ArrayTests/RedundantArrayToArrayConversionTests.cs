@@ -16,7 +16,7 @@ public class RedundantArrayToArrayConversionTests : CSharpCodeFixTest<ArrayToArr
         var code = ResourceReader.ReadFromFile("ArrayToArray.cs");
 
         return RedundantArrayToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0002").WithSpan(11, 26, 11, 41));
+            .VerifyAnalyzerAsync(code, RedundantArrayToArrayConversionVerifier.Diagnostic().WithSpan(11, 26, 11, 41));
     }
 
     [Test]
@@ -25,7 +25,7 @@ public class RedundantArrayToArrayConversionTests : CSharpCodeFixTest<ArrayToArr
         var code = ResourceReader.ReadFromFile("GetArrayToArray.cs");
 
         return RedundantArrayToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0002").WithSpan(10, 26, 10, 46));
+            .VerifyAnalyzerAsync(code, RedundantArrayToArrayConversionVerifier.Diagnostic().WithSpan(10, 26, 10, 46));
     }
 
     [Test]

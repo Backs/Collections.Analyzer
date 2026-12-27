@@ -18,9 +18,10 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
         Resources.CI0008_Title,
         Resources.CI0008_MessageFormat,
         Categories.Performance,
-        DiagnosticSeverity.Warning,
+        DiagnosticSeverity.Info,
         true,
-        Resources.CI0008_Description
+        Resources.CI0008_Description,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0008.md"
     );
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
@@ -63,7 +64,7 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
         var minLength = GetMinArrayLength(context);
         var propertyDeclaration = (PropertyDeclarationSyntax)context.Node;
 
-        var typeInfo = context.SemanticModel.GetTypeInfo(propertyDeclaration.Type);
+        var typeInfo = context.SemanticModel.GetTypeInfo(propertyDeclaration.Type, context.CancellationToken);
         if (typeInfo.Type is not IArrayTypeSymbol arrayType)
             return;
 
@@ -80,15 +81,15 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
         if (arraySize < minLength)
             return;
 
-        var propertySymbol = context.SemanticModel.GetDeclaredSymbol(propertyDeclaration);
+        var propertySymbol = context.SemanticModel.GetDeclaredSymbol(propertyDeclaration, context.CancellationToken);
         if (propertySymbol == null)
             return;
 
-        var classDeclaration = propertyDeclaration.FirstAncestorOrSelf<ClassDeclarationSyntax>();
-        if (classDeclaration == null)
+        var typeDeclaration = propertyDeclaration.FirstAncestorOrSelf<TypeDeclarationSyntax>();
+        if (typeDeclaration == null)
             return;
 
-        var usageAnalysis = AnalyzeVariableUsage(classDeclaration, propertySymbol, context);
+        var usageAnalysis = AnalyzeVariableUsage(typeDeclaration, propertySymbol, context);
 
         if (usageAnalysis.ShouldWarn)
         {
@@ -128,8 +129,20 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
         VariableDeclaratorSyntax variable,
         TypeSyntax typeSyntax, int minLength)
     {
-        var typeInfo = context.SemanticModel.GetTypeInfo(typeSyntax);
-        if (typeInfo.Type is not IArrayTypeSymbol arrayType)
+        var typeInfo = context.SemanticModel.GetTypeInfo(typeSyntax, context.CancellationToken);
+        var type = typeInfo.Type;
+        if (type == null || type.TypeKind == TypeKind.Error)
+        {
+            var symbol = context.SemanticModel.GetDeclaredSymbol(variable, context.CancellationToken);
+            type = symbol switch
+            {
+                ILocalSymbol localSymbol => localSymbol.Type,
+                IFieldSymbol fieldSymbol => fieldSymbol.Type,
+                _ => type
+            };
+        }
+
+        if (type is not IArrayTypeSymbol arrayType)
             return;
 
         var initializer = FindArrayInitializer(variable.Initializer);
@@ -140,7 +153,7 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
         if (arraySize < minLength)
             return;
 
-        var variableSymbol = context.SemanticModel.GetDeclaredSymbol(variable);
+        var variableSymbol = context.SemanticModel.GetDeclaredSymbol(variable, context.CancellationToken);
         if (variableSymbol == null)
             return;
 
@@ -164,15 +177,18 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
 
     private static SyntaxNode? GetAnalysisScope(SyntaxNode node)
     {
-        // For local variables - method
-        var method = node.FirstAncestorOrSelf<BaseMethodDeclarationSyntax>();
-        if (method != null)
-            return method;
+        // For local variables - method, local function, accessor, or lambda
+        var localScope = node.Ancestors().FirstOrDefault(a => a is BaseMethodDeclarationSyntax
+            or LocalFunctionStatementSyntax
+            or AccessorDeclarationSyntax
+            or AnonymousFunctionExpressionSyntax);
+        if (localScope != null)
+            return localScope;
 
-        // For fields - the entire class
-        var classDeclaration = node.FirstAncestorOrSelf<ClassDeclarationSyntax>();
-        if (classDeclaration != null)
-            return classDeclaration;
+        // For fields - the entire containing type (class, struct, record)
+        var typeDeclaration = node.FirstAncestorOrSelf<TypeDeclarationSyntax>();
+        if (typeDeclaration != null)
+            return typeDeclaration;
 
         return null;
     }
@@ -193,7 +209,7 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
             if (identifier.Identifier.ValueText != variableSymbol.Name)
                 continue;
 
-            var symbolInfo = context.SemanticModel.GetSymbolInfo(identifier);
+            var symbolInfo = context.SemanticModel.GetSymbolInfo(identifier, context.CancellationToken);
             var symbol = symbolInfo.Symbol ?? symbolInfo.CandidateSymbols.FirstOrDefault();
             if (!SymbolEqualityComparer.Default.Equals(symbol, variableSymbol))
                 continue;
@@ -213,26 +229,41 @@ public class ArrayContainsToHashSetDiagnostic : DiagnosticAnalyzer
 
     private static bool IsContainsUsage(IdentifierNameSyntax identifier, SyntaxNodeAnalysisContext context)
     {
-        var parent = identifier.Parent;
-
-        // Case: arr.Contains(...)
-        if (parent is MemberAccessExpressionSyntax memberAccess &&
-            memberAccess.Expression == identifier &&
-            memberAccess.Parent is InvocationExpressionSyntax invocation)
+        var current = (ExpressionSyntax)identifier;
+        if (current.Parent is MemberAccessExpressionSyntax memberAccess && memberAccess.Name == identifier)
         {
-            var methodSymbol = context.SemanticModel.GetSymbolInfo(invocation).Symbol as IMethodSymbol;
+            // E.g., this.arr or ClassName.arr
+            current = memberAccess;
+        }
+
+        // Case: current.Contains(...)
+        if (current.Parent is MemberAccessExpressionSyntax methodAccess &&
+            methodAccess.Expression == current &&
+            methodAccess.Parent is InvocationExpressionSyntax invocation)
+        {
+            var methodSymbol = context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol as IMethodSymbol;
             return IsContainsMethod(methodSymbol, context.Compilation);
         }
 
-        // Case: Enumerable.Contains(arr, ...) or MemoryExtensions.Contains(arr, ...)
-        if (parent is ArgumentSyntax argument &&
+        // Case: current?.Contains(...)
+        if (current.Parent is ConditionalAccessExpressionSyntax conditionalAccess &&
+            conditionalAccess.Expression == current &&
+            conditionalAccess.WhenNotNull is InvocationExpressionSyntax conditionalInvocation)
+        {
+            var methodSymbol = context.SemanticModel.GetSymbolInfo(conditionalInvocation, context.CancellationToken).Symbol as IMethodSymbol;
+            return IsContainsMethod(methodSymbol, context.Compilation);
+        }
+
+        // Case: Enumerable.Contains(current, ...) or MemoryExtensions.Contains(current, ...)
+        if (current.Parent is ArgumentSyntax argument &&
+            argument.Expression == current &&
             argument.Parent is ArgumentListSyntax argumentList &&
             argumentList.Parent is InvocationExpressionSyntax staticInvocation)
         {
-            var methodSymbol = context.SemanticModel.GetSymbolInfo(staticInvocation).Symbol as IMethodSymbol;
-            if (IsContainsMethod(methodSymbol, context.Compilation) && methodSymbol!.IsStatic)
+            if (argumentList.Arguments.IndexOf(argument) == 0)
             {
-                return argumentList.Arguments.IndexOf(argument) == 0;
+                var methodSymbol = context.SemanticModel.GetSymbolInfo(staticInvocation, context.CancellationToken).Symbol as IMethodSymbol;
+                return IsContainsMethod(methodSymbol, context.Compilation) && methodSymbol?.IsStatic == true;
             }
         }
 

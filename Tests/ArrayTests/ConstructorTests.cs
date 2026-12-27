@@ -18,7 +18,7 @@ public class ConstructorTests : CSharpCodeFixTest<RedundantEnumerableToArrayDiag
         var code = ResourceReader.ReadFromFile(fileName);
 
         return ConstructorVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(12, 40, 12, 54));
+            .VerifyAnalyzerAsync(code, ConstructorVerifier.Diagnostic().WithSpan(12, 40, 12, 54));
     }
 
     [Test]
@@ -28,8 +28,8 @@ public class ConstructorTests : CSharpCodeFixTest<RedundantEnumerableToArrayDiag
 
         return ConstructorVerifier
             .VerifyAnalyzerAsync(code,
-                DiagnosticResult.CompilerWarning("CI0003").WithSpan(12, 48, 12, 62),
-                DiagnosticResult.CompilerWarning("CI0003").WithSpan(12, 71, 12, 90));
+                ConstructorVerifier.Diagnostic().WithSpan(12, 48, 12, 62),
+                ConstructorVerifier.Diagnostic().WithSpan(12, 71, 12, 90));
     }
         
     [Test]

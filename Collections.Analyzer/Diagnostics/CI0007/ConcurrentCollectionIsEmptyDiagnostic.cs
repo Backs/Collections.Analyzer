@@ -16,8 +16,9 @@ public class ConcurrentCollectionIsEmptyDiagnostic : DiagnosticAnalyzer
         Resources.CI0007_Title,
         Resources.CI0007_Title,
         Categories.Performance,
-        DiagnosticSeverity.Warning,
-        true
+        DiagnosticSeverity.Info,
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0007.md"
     );
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

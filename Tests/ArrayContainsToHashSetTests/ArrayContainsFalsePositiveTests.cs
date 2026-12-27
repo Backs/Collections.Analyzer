@@ -57,7 +57,7 @@ public class ArrayContainsFalsePositiveTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ArrayContainsFalsePositive6.cs");
 
         return ArrayContainsVerifier.VerifyAnalyzerAsync(code,
-            DiagnosticResult.CompilerWarning("CI0008").WithSpan(7, 15, 7, 22).WithArguments("numbers", "int"));
+            ArrayContainsVerifier.Diagnostic().WithSpan(7, 15, 7, 22).WithArguments("numbers", "int"));
     }
 
     [Test]
@@ -66,6 +66,6 @@ public class ArrayContainsFalsePositiveTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ArrayContainsMemoryExtensions.cs");
 
         return ArrayContainsVerifier.VerifyAnalyzerAsync(code,
-            DiagnosticResult.CompilerWarning("CI0008").WithSpan(7, 15, 7, 22).WithArguments("numbers", "int"));
+            ArrayContainsVerifier.Diagnostic().WithSpan(7, 15, 7, 22).WithArguments("numbers", "int"));
     }
 }

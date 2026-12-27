@@ -17,7 +17,7 @@ public class IsEmptyTests: CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ConcurrentBag1.cs");
 
         return ConcurrentBagIsEmptyVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0007").WithSpan(12, 20, 12, 27));
+            .VerifyAnalyzerAsync(code, ConcurrentBagIsEmptyVerifier.Diagnostic().WithSpan(12, 20, 12, 27));
     }
     
     [Test]
@@ -26,7 +26,7 @@ public class IsEmptyTests: CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ConcurrentBag2.cs");
 
         return ConcurrentBagIsEmptyVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0007").WithSpan(10, 20, 10, 32));
+            .VerifyAnalyzerAsync(code, ConcurrentBagIsEmptyVerifier.Diagnostic().WithSpan(10, 20, 10, 32));
     }
 
     [Test]

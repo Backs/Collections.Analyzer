@@ -17,8 +17,9 @@ public sealed class ToArrayLengthDiagnostic : DiagnosticAnalyzer
         Resources.CI0005_Title,
         Resources.CI0005_Title,
         Categories.Performance,
-        DiagnosticSeverity.Warning,
-        true
+        DiagnosticSeverity.Info,
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0005.md"
     );
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

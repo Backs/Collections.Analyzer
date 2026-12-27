@@ -23,7 +23,8 @@ public sealed class EntityNullCheckAnalyzer : DiagnosticAnalyzer
         Categories.Performance,
         DiagnosticSeverity.Warning,
         true,
-        Resources.CI0012_Description
+        Resources.CI0012_Description,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0012.md"
     );
 
     public override void Initialize(AnalysisContext context)

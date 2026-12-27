@@ -16,7 +16,7 @@ public class RedundantStringToArrayConversionTests : CSharpCodeFixTest<StringToA
         var code = ResourceReader.ReadFromFile("ForeachStringToArray.cs");
 
         return RedundantStringToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0001").WithSpan(12, 31, 12, 44));
+            .VerifyAnalyzerAsync(code, RedundantStringToArrayConversionVerifier.Diagnostic().WithSpan(12, 31, 12, 44));
     }
 
     [Test]
@@ -25,7 +25,7 @@ public class RedundantStringToArrayConversionTests : CSharpCodeFixTest<StringToA
         var code = ResourceReader.ReadFromFile("ForeachStringToCharArray.cs");
 
         return RedundantStringToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0001").WithSpan(10, 31, 10, 48));
+            .VerifyAnalyzerAsync(code, RedundantStringToArrayConversionVerifier.Diagnostic().WithSpan(10, 31, 10, 48));
     }
 
     [Test]
@@ -34,7 +34,7 @@ public class RedundantStringToArrayConversionTests : CSharpCodeFixTest<StringToA
         var code = ResourceReader.ReadFromFile("SelectStringToArray.cs");
 
         return RedundantStringToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0001").WithSpan(11, 26, 11, 39));
+            .VerifyAnalyzerAsync(code, RedundantStringToArrayConversionVerifier.Diagnostic().WithSpan(11, 26, 11, 39));
     }
 
     [Test]
@@ -43,7 +43,7 @@ public class RedundantStringToArrayConversionTests : CSharpCodeFixTest<StringToA
         var code = ResourceReader.ReadFromFile("GetStringSelectToArray.cs");
 
         return RedundantStringToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0001").WithSpan(10, 26, 10, 47));
+            .VerifyAnalyzerAsync(code, RedundantStringToArrayConversionVerifier.Diagnostic().WithSpan(10, 26, 10, 47));
     }
 
     [TestCase("ForeachStringToArrayBefore.cs", "ForeachStringToArrayAfter.cs")]

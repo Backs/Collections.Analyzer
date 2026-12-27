@@ -18,7 +18,7 @@ public class AssignEnumerableTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("AssignEnumerable1.cs");
 
         return AssignEnumerableVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(11, 39, 11, 59));
+            .VerifyAnalyzerAsync(code, AssignEnumerableVerifier.Diagnostic().WithSpan(11, 39, 11, 59));
     }
         
     [Test]
@@ -27,7 +27,7 @@ public class AssignEnumerableTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("AssignEnumerable2.cs");
 
         return AssignEnumerableVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(10, 39, 10, 59));
+            .VerifyAnalyzerAsync(code, AssignEnumerableVerifier.Diagnostic().WithSpan(10, 39, 10, 59));
     }
 
     [Test]

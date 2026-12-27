@@ -24,7 +24,8 @@ public sealed class NPlusOneQueryAnalyzer : DiagnosticAnalyzer
         Categories.Performance,
         DiagnosticSeverity.Warning,
         true,
-        Resources.CI0011_Description
+        Resources.CI0011_Description,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0011.md"
     );
     
     private static readonly HashSet<string> LinqMethodNames =

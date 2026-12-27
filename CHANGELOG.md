@@ -1,3 +1,15 @@
+## 1.0.0
+- Rebalanced diagnostic severity:
+  - Micro-optimization rules (`CI0001`–`CI0009`) set to `Info` to avoid breaking builds with `TreatWarningsAsErrors`.
+  - Algorithmic and I/O issue rules (`CI0010`–`CI0012`) set to `Warning`.
+- Added `helpLinkUri` to all diagnostic descriptors (`CI0001`–`CI0012`) pointing to documentation on GitHub.
+- Pinned `Microsoft.CodeAnalysis.*` dependencies to `4.8.0` for full compatibility with .NET 8 LTS SDK, Visual Studio 2022 v17.8+, and Rider.
+- Removed external `System.Collections.Immutable` dependency to avoid `TypeLoadException` across different Roslyn host processes.
+- Improved `CI0008` (ArrayContainsToHashSet): supported `struct`, `record`, `this.` member access, and conditional accesses (`?.Contains`).
+- Enriched NuGet package metadata (PackageTags, MIT license expression, package icon `icon.png`, description).
+- Added GitHub Actions workflow step for automated GitHub Releases on `v*` tags.
+- Updated documentation and README with a comprehensive diagnostics table and configuration guide.
+
 ## 0.3.4
 - Fixed `CI0008` (ArrayContainsToHashSet) in C# 14 / .NET 10 environments where `array.Contains(...)` resolves to `System.MemoryExtensions.Contains` instead of `System.Linq.Enumerable.Contains` due to first-class span conversions.
 

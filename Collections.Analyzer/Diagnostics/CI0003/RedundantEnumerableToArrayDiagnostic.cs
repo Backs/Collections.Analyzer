@@ -18,8 +18,9 @@ public class RedundantEnumerableToArrayDiagnostic : DiagnosticAnalyzer
         Resources.CI0003_Title,
         Resources.CI0003_Title,
         Categories.Performance,
-        DiagnosticSeverity.Warning,
-        true
+        DiagnosticSeverity.Info,
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0003.md"
     );
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

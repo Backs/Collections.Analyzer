@@ -17,7 +17,7 @@ public class ObjectInitializerTests : CSharpCodeFixTest<RedundantEnumerableToArr
         var code = ResourceReader.ReadFromFile("ObjectInitializer.cs");
 
         return ObjectInitializerVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(15, 30, 15, 61), DiagnosticResult.CompilerWarning("CI0003").WithSpan(16, 30, 16, 61));
+            .VerifyAnalyzerAsync(code, ObjectInitializerVerifier.Diagnostic().WithSpan(15, 30, 15, 61), ObjectInitializerVerifier.Diagnostic().WithSpan(16, 30, 16, 61));
     }
         
     [Test]

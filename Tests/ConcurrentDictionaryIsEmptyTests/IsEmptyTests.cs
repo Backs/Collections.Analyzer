@@ -17,7 +17,7 @@ public class IsEmptyTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ConcurrentDictionary1.cs");
 
         return ConcurrentDictionaryIsEmptyVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0007").WithSpan(15, 20, 15, 28));
+            .VerifyAnalyzerAsync(code, ConcurrentDictionaryIsEmptyVerifier.Diagnostic().WithSpan(15, 20, 15, 28));
     }
     
     [Test]
@@ -26,7 +26,7 @@ public class IsEmptyTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ConcurrentDictionary3.cs");
 
         return ConcurrentDictionaryIsEmptyVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0007").WithSpan(10, 20, 10, 33));
+            .VerifyAnalyzerAsync(code, ConcurrentDictionaryIsEmptyVerifier.Diagnostic().WithSpan(10, 20, 10, 33));
     }
 
     [Test]

@@ -20,8 +20,9 @@ public sealed class ListLoopDiagnostic : DiagnosticAnalyzer
         Resources.CI0009_Title,
         Resources.CI0009_MessageFormat,
         Categories.Performance,
-        DiagnosticSeverity.Warning,
-        true
+        DiagnosticSeverity.Info,
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0009.md"
     );
 
     public override void Initialize(AnalysisContext context)

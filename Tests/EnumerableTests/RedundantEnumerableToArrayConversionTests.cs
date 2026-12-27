@@ -17,7 +17,7 @@ public class RedundantEnumerableToArrayConversionTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("EnumerableMethodToArray.cs");
 
         return RedundantEnumerableToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(12, 20, 12, 34));
+            .VerifyAnalyzerAsync(code, RedundantEnumerableToArrayConversionVerifier.Diagnostic().WithSpan(12, 20, 12, 34));
     }
         
     [Test]
@@ -26,7 +26,7 @@ public class RedundantEnumerableToArrayConversionTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("AsyncEnumerableMethodToArray.cs");
 
         return RedundantEnumerableToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(15, 20, 15, 34));
+            .VerifyAnalyzerAsync(code, RedundantEnumerableToArrayConversionVerifier.Diagnostic().WithSpan(15, 20, 15, 34));
     }
         
     [Test]
@@ -35,7 +35,7 @@ public class RedundantEnumerableToArrayConversionTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("AsyncEnumerableMethodToArray2.cs");
 
         return RedundantEnumerableToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(13, 20, 13, 34));
+            .VerifyAnalyzerAsync(code, RedundantEnumerableToArrayConversionVerifier.Diagnostic().WithSpan(13, 20, 13, 34));
     }
         
     [Test]
@@ -44,7 +44,7 @@ public class RedundantEnumerableToArrayConversionTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("EnumerablePropertyToArray.cs");
 
         return RedundantEnumerableToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(11, 20, 11, 33));
+            .VerifyAnalyzerAsync(code, RedundantEnumerableToArrayConversionVerifier.Diagnostic().WithSpan(11, 20, 11, 33));
     }
 
     [Test]
@@ -53,6 +53,6 @@ public class RedundantEnumerableToArrayConversionTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("GetSetToArray.cs");
 
         return RedundantEnumerableToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(10, 20, 10, 38));
+            .VerifyAnalyzerAsync(code, RedundantEnumerableToArrayConversionVerifier.Diagnostic().WithSpan(10, 20, 10, 38));
     }
 }

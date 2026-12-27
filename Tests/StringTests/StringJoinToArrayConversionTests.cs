@@ -16,7 +16,7 @@ public class StringJoinToArrayConversionTests : CSharpCodeFixTest<RedundantEnume
         var code = ResourceReader.ReadFromFile("StringJoin1.cs");
 
         return StringJoinToArrayConversionVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0003").WithSpan(11, 44, 11, 78));
+            .VerifyAnalyzerAsync(code, StringJoinToArrayConversionVerifier.Diagnostic().WithSpan(11, 44, 11, 78));
     }
 
     [TestCase("StringJoinBefore.cs", "StringJoinAfter.cs")]

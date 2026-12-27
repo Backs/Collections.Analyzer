@@ -11,9 +11,12 @@ This file is intended to help AI agents and human developers quickly understand 
 `Collections.Analyzer` is a collection of Roslyn analyzers (diagnostics) and code fixes for C#. The project detects inefficient collection manipulations, redundant transformations (e.g., unnecessary `ToArray()` or `ToList()`), dictionary lookup issues, N+1 query patterns, redundant entity queries for null checks, and other performance/correctness concerns, suggesting optimized alternatives where appropriate.
 
 Diagnostics range from `CI0001` to `CI0012`:
-- `CI0001` – `CI0010`: Collection, string, and dictionary transformations and optimizations.
-- `CI0011`: N+1 Query Problem analyzer (loops / LINQ accessing data access methods).
-- `CI0012`: Entity Null Check analyzer (redundant entity fetching solely to check for null / existence).
+- `CI0001` – `CI0009`: Micro-optimizations for collection, string, and array transformations (severity: `Info`).
+- `CI0010`: Dictionary lookup optimizer for loops / LINQ (severity: `Warning`).
+- `CI0011`: N+1 Query Problem analyzer (loops / LINQ accessing data access methods, severity: `Warning`).
+- `CI0012`: Entity Null Check analyzer (redundant entity fetching solely to check for null / existence, severity: `Warning`).
+
+All diagnostic descriptors must include `helpLinkUri` pointing to `https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CIxxxx.md`.
 
 ---
 

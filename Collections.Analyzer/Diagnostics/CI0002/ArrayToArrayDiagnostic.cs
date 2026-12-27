@@ -15,8 +15,9 @@ public sealed class ArrayToArrayDiagnostic : DiagnosticAnalyzer
         Resources.CI0002_Title,
         Resources.CI0002_Title,
         Categories.Performance,
-        DiagnosticSeverity.Warning,
-        true
+        DiagnosticSeverity.Info,
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0002.md"
     );
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

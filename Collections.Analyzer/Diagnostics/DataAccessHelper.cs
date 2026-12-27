@@ -91,6 +91,6 @@ internal static class DataAccessHelper
 
     private static bool IsDataAccessTypeName(string? typeName, IReadOnlyCollection<string> substrings)
     {
-        return !string.IsNullOrEmpty(typeName) && substrings.Any(typeName.Contains);
+        return !string.IsNullOrEmpty(typeName) && substrings.Any(sub => typeName!.Contains(sub));
     }
 }

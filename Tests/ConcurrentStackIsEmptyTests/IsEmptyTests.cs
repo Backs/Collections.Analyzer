@@ -17,7 +17,7 @@ public class IsEmptyTests: CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ConcurrentStack1.cs");
 
         return ConcurrentStackIsEmptyVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0007").WithSpan(12, 20, 12, 29));
+            .VerifyAnalyzerAsync(code, ConcurrentStackIsEmptyVerifier.Diagnostic().WithSpan(12, 20, 12, 29));
     }
     
     [Test]
@@ -26,7 +26,7 @@ public class IsEmptyTests: CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ConcurrentStack2.cs");
 
         return ConcurrentStackIsEmptyVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0007").WithSpan(10, 20, 10, 34));
+            .VerifyAnalyzerAsync(code, ConcurrentStackIsEmptyVerifier.Diagnostic().WithSpan(10, 20, 10, 34));
     }
 
     [Test]

@@ -3,6 +3,8 @@ name: Build, Tests and Publish
 on:
   push:
     branches: [master]
+    tags:
+      - 'v*'
   pull_request:
     branches: [master]
 
@@ -11,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
-      contents: read
+      contents: write
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 10.x
 
@@ -38,6 +40,7 @@ jobs:
       run: dotnet pack Collections.Analyzer/Collections.Analyzer.csproj --configuration Release --no-build --output nupkgs
 
     - name: NuGet login (OIDC → temp API key)
+      if: github.event_name == 'push'
       uses: NuGet/login@v1
       id: login
       with:
@@ -46,3 +49,10 @@ jobs:
     - name: Push to NuGet
       if: github.event_name == 'push'
       run: dotnet nuget push nupkgs/*.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+    - name: Create GitHub Release
+      if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      uses: softprops/action-gh-release@v2
+      with:
+        files: nupkgs/*.nupkg
+        generate_release_notes: true

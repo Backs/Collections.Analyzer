@@ -18,7 +18,7 @@ public class ArrayContainsToHashSetTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ArrayContains1.cs");
 
         return ArrayContainsVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0008").WithSpan(7, 13, 7, 20));
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(7, 13, 7, 20).WithArguments("numbers", "int"));
     }
     
     [Test]
@@ -36,7 +36,7 @@ public class ArrayContainsToHashSetTests : CSharpCodeFixTest<
         );
 
         test.ExpectedDiagnostics.Add(
-            DiagnosticResult.CompilerWarning("CI0008").WithSpan(7, 13, 7, 20)
+            ArrayContainsVerifier.Diagnostic().WithSpan(7, 13, 7, 20).WithArguments("numbers", "int")
         );
         
         return test.RunAsync();
@@ -65,7 +65,7 @@ public class ArrayContainsToHashSetTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ArrayContains2.cs");
 
         return ArrayContainsVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0008").WithSpan(5, 28, 5, 34));
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(5, 28, 5, 34).WithArguments("_list2", "int"));
     }
 
     [Test]
@@ -74,7 +74,7 @@ public class ArrayContainsToHashSetTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ArrayContains3.cs");
 
         return ArrayContainsVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0008").WithSpan(5, 28, 5, 34));
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(5, 28, 5, 34).WithArguments("_list2", "int"));
     }
 
     [Test]
@@ -83,7 +83,7 @@ public class ArrayContainsToHashSetTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ArrayContains4.cs");
 
         return ArrayContainsVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0008").WithSpan(5, 18, 5, 23));
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(5, 18, 5, 23).WithArguments("List3", "int"));
     }
 
     [Test]
@@ -119,7 +119,43 @@ public class ArrayContainsToHashSetTests : CSharpCodeFixTest<
         var code = ResourceReader.ReadFromFile("ArrayContains8.cs");
 
         return ArrayContainsVerifier
-            .VerifyAnalyzerAsync(code, DiagnosticResult.CompilerWarning("CI0008").WithSpan(7, 15, 7, 22));
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(7, 15, 7, 22).WithArguments("numbers", "int"));
+    }
+
+    [Test]
+    public Task ThisFieldContains_ShouldWarn()
+    {
+        var code = ResourceReader.ReadFromFile("ArrayContains9.cs");
+
+        return ArrayContainsVerifier
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(5, 28, 5, 34).WithArguments("_list2", "int"));
+    }
+
+    [Test]
+    public Task ThisPropertyContains_ShouldWarn()
+    {
+        var code = ResourceReader.ReadFromFile("ArrayContains10.cs");
+
+        return ArrayContainsVerifier
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(5, 18, 5, 23).WithArguments("List3", "int"));
+    }
+
+    [Test]
+    public Task StructFieldContains_ShouldWarn()
+    {
+        var code = ResourceReader.ReadFromFile("ArrayContains11.cs");
+
+        return ArrayContainsVerifier
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(5, 28, 5, 34).WithArguments("_list2", "int"));
+    }
+
+    [Test]
+    public Task RecordPropertyContains_ShouldWarn()
+    {
+        var code = ResourceReader.ReadFromFile("ArrayContains12.cs");
+
+        return ArrayContainsVerifier
+            .VerifyAnalyzerAsync(code, ArrayContainsVerifier.Diagnostic().WithSpan(5, 18, 5, 23).WithArguments("List3", "int"));
     }
 
     [Test]

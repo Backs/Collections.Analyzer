@@ -20,8 +20,9 @@ public class ListFromStringDiagnostic : DiagnosticAnalyzer
         Resources.CI0004_Title,
         Resources.CI0004_Title,
         Categories.Performance,
-        DiagnosticSeverity.Warning,
-        true
+        DiagnosticSeverity.Info,
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0004.md"
     );
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

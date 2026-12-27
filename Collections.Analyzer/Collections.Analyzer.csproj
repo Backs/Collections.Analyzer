@@ -6,11 +6,11 @@
         <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
         <DevelopmentDependency>true</DevelopmentDependency>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <PackageVersion>0.3.4</PackageVersion>
+        <PackageVersion>1.0.0</PackageVersion>
         <Title>Collections.Analyzer</Title>
         <Authors>Rogatnev Sergey</Authors>
         <Description>Roslyn analyzer for C# collection performance: N+1 queries, redundant ToList/ToArray, List capacity, HashSet lookups. With code fixes.</Description>
-        <PackageTags>roslyn;analyzer;performance;linq;collections;n-plus-one;efcore</PackageTags>
+        <PackageTags>roslyn;analyzer;roslyn-analyzer;performance;optimization;linq;collections;n-plus-one;nplusone;efcore;entity-framework;csharp;dotnet;code-analysis;codefix;static-analysis;dictionary;hashset;allocations;micro-optimization</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageIcon>icon.png</PackageIcon>
         <PackageProjectUrl>https://github.com/Backs/Collections.Analyzer</PackageProjectUrl>

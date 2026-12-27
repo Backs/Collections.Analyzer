@@ -14,8 +14,9 @@ public sealed class ListInitializerDiagnostic : DiagnosticAnalyzer
         Resources.CI0006_Title,
         "{0}",
         Categories.Performance,
-        DiagnosticSeverity.Warning,
-        true
+        DiagnosticSeverity.Info,
+        true,
+        helpLinkUri: "https://github.com/Backs/Collections.Analyzer/blob/master/Documentation/CI0006.md"
     );
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
