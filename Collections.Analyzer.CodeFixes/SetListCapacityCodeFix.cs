@@ -20,9 +20,7 @@ using static SyntaxFactory;
 public class SetListCapacityCodeFix : CodeFixProvider
 {
     public override ImmutableArray<string> FixableDiagnosticIds =>
-    [
-        ListInitializerDiagnostic.InitializeListWithCapacityRule.Id
-    ];
+        ImmutableArray.Create(ListInitializerDiagnostic.InitializeListWithCapacityRule.Id);
 
     public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
 

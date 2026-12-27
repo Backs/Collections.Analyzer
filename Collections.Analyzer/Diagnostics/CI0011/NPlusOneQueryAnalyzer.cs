@@ -14,7 +14,8 @@ public sealed class NPlusOneQueryAnalyzer : DiagnosticAnalyzer
 {
     private const string DiagnosticId = "CI0011";
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [Rule];
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
+        ImmutableArray.Create(Rule);
 
     internal static readonly DiagnosticDescriptor Rule = new(
         DiagnosticId,

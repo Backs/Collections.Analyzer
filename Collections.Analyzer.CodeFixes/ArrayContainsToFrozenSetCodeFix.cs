@@ -17,7 +17,8 @@ namespace Collections.Analyzer.CodeFixes;
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(ArrayContainsToFrozenSetCodeFix)), Shared]
 public class ArrayContainsToFrozenSetCodeFix : CodeFixProvider
 {
-    public sealed override ImmutableArray<string> FixableDiagnosticIds => [ArrayContainsToHashSetDiagnostic.Rule.Id];
+    public sealed override ImmutableArray<string> FixableDiagnosticIds =>
+        ImmutableArray.Create(ArrayContainsToHashSetDiagnostic.Rule.Id);
 
     public sealed override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
 

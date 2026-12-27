@@ -9,7 +9,10 @@
         <PackageVersion>0.3.4</PackageVersion>
         <Title>Collections.Analyzer</Title>
         <Authors>Rogatnev Sergey</Authors>
-        <Description>Collections.Analyzer is a set of roslyn-based diagnostics for C#-projects that detect potential problems with operating different collections.</Description>
+        <Description>Roslyn analyzer for C# collection performance: N+1 queries, redundant ToList/ToArray, List capacity, HashSet lookups. With code fixes.</Description>
+        <PackageTags>roslyn;analyzer;performance;linq;collections;n-plus-one;efcore</PackageTags>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageIcon>icon.png</PackageIcon>
         <PackageProjectUrl>https://github.com/Backs/Collections.Analyzer</PackageProjectUrl>
         <RepositoryUrl>https://github.com/Backs/Collections.Analyzer</RepositoryUrl>
         <Nullable>enable</Nullable>
@@ -20,6 +23,7 @@
         <None Include="..\README.md" Pack="true" PackagePath="\"/>
         <None Include="..\CHANGELOG.md"/>
         <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+        <None Include="..\icon.png" Pack="true" PackagePath="\" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="4.8.0"/>

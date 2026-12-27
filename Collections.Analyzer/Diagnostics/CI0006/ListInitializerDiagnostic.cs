@@ -18,7 +18,8 @@ public sealed class ListInitializerDiagnostic : DiagnosticAnalyzer
         true
     );
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [InitializeListWithCapacityRule];
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
+        ImmutableArray.Create(InitializeListWithCapacityRule);
 
     public override void Initialize(AnalysisContext context)
     {
